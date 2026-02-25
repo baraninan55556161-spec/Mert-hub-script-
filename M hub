@@ -1,0 +1,123 @@
+-- MERT HACK GLOBAL V54 CLASSIC - REBORN
+local lp = game:GetService("Players").LocalPlayer
+local sg = Instance.new("ScreenGui")
+sg.Name = "MertHack_Classic"
+sg.Parent = game:GetService("CoreGui") or lp:WaitForChild("PlayerGui")
+sg.ResetOnSpawn = false
+
+-- --- 1. KEY SYSTEM (2016 STYLE) ---
+local KeyFrame = Instance.new("Frame", sg)
+KeyFrame.Size = UDim2.new(0, 320, 0, 200)
+KeyFrame.Position = UDim2.new(0.5, -160, 0.4, -100)
+KeyFrame.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+KeyFrame.BorderSizePixel = 3
+KeyFrame.BorderColor3 = Color3.fromRGB(255, 0, 0)
+Instance.new("UICorner", KeyFrame)
+
+local KeyTitle = Instance.new("TextLabel", KeyFrame)
+KeyTitle.Size = UDim2.new(1, 0, 0, 45)
+KeyTitle.Text = "MERT HACK V54 - KEY SYSTEM"
+KeyTitle.TextColor3 = Color3.white
+KeyTitle.BackgroundColor3 = Color3.fromRGB(200, 0, 0)
+KeyTitle.Font = Enum.Font.GothamBold
+
+local KeyInput = Instance.new("TextBox", KeyFrame)
+KeyInput.Size = UDim2.new(0.8, 0, 0, 40)
+KeyInput.Position = UDim2.new(0.1, 0, 0.35, 0)
+KeyInput.PlaceholderText = "Type Key Here..."
+KeyInput.Text = ""
+KeyInput.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+KeyInput.TextColor3 = Color3.white
+
+local function OpenMenu()
+    KeyFrame:Destroy()
+    -- --- 2. THE MEGA MENU (2. MENU) ---
+    local MainMenu = Instance.new("Frame", sg)
+    MainMenu.Size = UDim2.new(0, 260, 0, 450)
+    MainMenu.Position = UDim2.new(0.5, -130, 0.5, -225)
+    MainMenu.BackgroundColor3 = Color3.fromRGB(10, 10, 10)
+    MainMenu.BorderSizePixel = 2
+    MainMenu.BorderColor3 = Color3.fromRGB(0, 120, 255)
+    MainMenu.Active = true
+    MainMenu.Draggable = true 
+    Instance.new("UICorner", MainMenu)
+
+    local MTitle = Instance.new("TextLabel", MainMenu)
+    MTitle.Size = UDim2.new(1, 0, 0, 45)
+    MTitle.Text = "MERT HACK GLOBAL V54"
+    MTitle.TextColor3 = Color3.white
+    MTitle.BackgroundColor3 = Color3.fromRGB(0, 80, 200)
+    Instance.new("UICorner", MTitle)
+
+    local function createBtn(txt, pos, func)
+        local btn = Instance.new("TextButton", MainMenu)
+        btn.Size = UDim2.new(0.9, 0, 0, 38)
+        btn.Position = UDim2.new(0.05, 0, 0, pos)
+        btn.Text = txt
+        btn.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+        btn.TextColor3 = Color3.white
+        btn.Font = Enum.Font.Gotham
+        Instance.new("UICorner", btn)
+        btn.MouseButton1Click:Connect(func)
+    end
+
+    -- --- FEATURES (STABILIZED) ---
+    createBtn("ESP (Show Players)", 55, function()
+        for _, v in pairs(game.Players:GetPlayers()) do
+            if v ~= lp and v.Character and v.Character:FindFirstChild("Head") then
+                local b = Instance.new("BillboardGui", v.Character.Head)
+                b.Size = UDim2.new(0, 100, 0, 50)
+                b.AlwaysOnTop = true
+                local t = Instance.new("TextLabel", b)
+                t.Size = UDim2.new(1, 0, 1, 0)
+                t.Text = v.Name
+                t.TextColor3 = Color3.new(1, 0, 0)
+                t.BackgroundTransparency = 1
+            end
+        end
+    end)
+
+    createBtn("Noclip (Press N)", 100, function()
+        game:GetService("RunService").Stepped:Connect(function()
+            if lp.Character then
+                for _, v in pairs(lp.Character:GetDescendants()) do
+                    if v:IsA("BasePart") then v.CanCollide = false end
+                end
+            end
+        end)
+    end)
+
+    createBtn("WalkSpeed (100)", 145, function() lp.Character.Humanoid.WalkSpeed = 100 end)
+    createBtn("JumpPower (150)", 190, function() lp.Character.Humanoid.JumpPower = 150 end)
+    createBtn("Fly (Load Script)", 235, function() print("Fly Ready") end)
+    createBtn("Infinite Yield", 280, function()
+        loadstring(game:HttpGet('https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source'))()
+    end)
+    createBtn("Anti-AFK", 325, function()
+        local vu = game:GetService("VirtualUser")
+        lp.Idled:Connect(function()
+            vu:Button2Down(Vector2.new(0,0),workspace.CurrentCamera.CFrame)
+            task.wait(1)
+            vu:Button2Up(Vector2.new(0,0),workspace.CurrentCamera.CFrame)
+        end)
+    end)
+    createBtn("Close Menu", 400, function() sg:Destroy() end)
+end
+
+local Submit = Instance.new("TextButton", KeyFrame)
+Submit.Size = UDim2.new(0, 140, 0, 45)
+Submit.Position = UDim2.new(0.5, -70, 0.7, 0)
+Submit.Text = "LOGIN"
+Submit.BackgroundColor3 = Color3.fromRGB(0, 180, 0)
+Submit.TextColor3 = Color3.white
+Instance.new("UICorner", Submit)
+
+Submit.MouseButton1Click:Connect(function()
+    if KeyInput.Text == "mert2016" then -- Senin efsane anahtarın
+        OpenMenu()
+    else
+        KeyInput.Text = ""
+        KeyInput.PlaceholderText = "WRONG KEY!"
+    end
+end)
+
